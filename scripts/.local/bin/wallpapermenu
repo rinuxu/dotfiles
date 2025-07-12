@@ -6,8 +6,8 @@ FOLDER=~/Pictures/Wallpapers/ # wallpaper folder
 SCRIPT=~/.local/bin/pywal16 # script to run after wal for refreshing programs, etc.
 
 setwallpaper() {
-    nitrogen --set-zoom-fill --head=0 "$1"
-    nitrogen --set-zoom-fill --head=1 "$1"
+    nitrogen --set-zoom-fill --save --head=0 "$1"
+    nitrogen --set-zoom-fill --save --head=1 "$1"
 }
 
 

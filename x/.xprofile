@@ -31,7 +31,7 @@ nvidia-settings -a DigitalVibrance=700
 xset r rate 200 40 &
 
 # Reapply pywal colorscheme
-wal -R -o ~/.local/bin/pywal16 -n
+# wal -R -o ~/.local/bin/pywal16 -n
 
 # Wallpaper
 nitrogen --restore &
