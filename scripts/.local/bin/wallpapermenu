@@ -1,0 +1,34 @@
+#!/bin/sh
+# slightly scuffed wallpaper picker menu for use with pywal - uses nsxiv
+# Taken from https://github.com/BreadOnPenguins
+
+FOLDER=~/Pictures/Wallpapers/ # wallpaper folder
+SCRIPT=~/.local/bin/pywal16 # script to run after wal for refreshing programs, etc.
+
+setwallpaper() {
+    nitrogen --set-zoom-fill --head=0 "$1"
+    nitrogen --set-zoom-fill --head=1 "$1"
+}
+
+
+menu () {
+    # Sort the wallpapers by date
+    # "%T@" is epoch mtime
+    CHOICE=$(find $FOLDER -maxdepth 1 -type f -printf '%T@ %p\n' | sort -nr | cut -d' ' -f2 | nsxiv -otbi)
+
+case $CHOICE in
+    *.*) wal -i "$CHOICE" -o $SCRIPT -n && setwallpaper "$CHOICE";;
+    *) exit 0 ;;
+esac
+}
+
+# If given arguments:
+# First argument will be used by pywal as wallpaper/dir path
+# Second will be used as theme (use wal --theme to view built-in themes)
+
+case "$#" in
+    0) menu ;;
+    1) wal -i "$1" -o $SCRIPT ;;
+    2) wal -i "$1" --theme $2 -o $SCRIPT ;;
+    *) exit 0 ;;
+esac
