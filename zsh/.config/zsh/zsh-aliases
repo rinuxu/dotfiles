@@ -51,10 +51,6 @@ alias nsxiv="devour nsxiv"
 alias zathura="devour zathura"
 
 alias pyenv='python3 -m venv venv && source venv/bin/activate'
-
-# For managing dotfiles in a git respository
-alias config='git --git-dir=$HOME/git/Dotfiles/ --work-tree=$HOME'
-
 alias copy='xclip -selection clipboard'
-
 alias mount-thinkpad='sudo sshfs -o allow_other,default_permissions rafa@192.168.1.23:/home/rafa /mnt/'
+alias wget='wget --hsts-file="$XDG_CACHE_HOME/wget-hsts"'

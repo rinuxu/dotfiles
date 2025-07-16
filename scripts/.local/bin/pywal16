@@ -1,14 +1,14 @@
 #!/bin/sh
 
 # ln -sf ~/.cache/wal/picom.conf ~/.config/picom/picom.conf
-ln -sf ~/.cache/wal/dunstrc ~/.config/dunst/dunstrc
-ln -sf ~/.cache/wal/colors-zathura ~/.config/zathura/pywal_theme
+ln -sf ~/.cache/wal/dunstrc "$XDG_CONFIG_HOME/dunst/dunstrc"
+ln -sf ~/.cache/wal/colors-zathura "$XDG_CONFIG_HOME/zathura/pywal_theme"
 
 pgrep qutebrowser > /dev/null && qutebrowser ':config-source'
 
 pkill dunst; setsid -f dunst
-ln -sf ~/.cache/wal/colors.Xresources ~/.Xresources
-cat ~/.Xresources ~/.cache/wal/xrdb_extra | xrdb -merge
+ln -sf ~/.cache/wal/colors.Xresources "$XDG_CONFIG_HOME/x11/Xresources"
+cat "$XDG_CONFIG_HOME/x11/Xresources" ~/.cache/wal/xrdb_extra | xrdb -merge
 # pkill -HUP dwm         # trigger restartsig on dwm
 
 notify-send "Wallpaper and colorscheme changed"
