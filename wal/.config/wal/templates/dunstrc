@@ -56,15 +56,15 @@
     per_monitor_dpi = false
 
 [urgency_low]
-    background = "{color0}"
-    foreground = "{color1}"
+    background = "{color1}"
+    foreground = "{color0}"
     highlight = "{color1}"
     timeout = 5
 
 [urgency_normal]
-    background = "{background}"
-    foreground = "{foreground}"
-    highlight = "{foreground}"
+    background = "{foreground}"
+    foreground = "{background}"
+    highlight = "{background}"
     timeout = 5
 [urgency_critical]
     background = "{color15}"
