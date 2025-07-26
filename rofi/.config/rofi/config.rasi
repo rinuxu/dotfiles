@@ -1,10 +1,24 @@
-configuration {
-  display-drun: "Applications:";
-  display-window: "Windows:";
-  drun-display-format: "{name}";
-  font: "JetBrainsMono Nerd Font Medium 15";
-  show-icons: true;
-  modi: "window,run,drun,";
+// configuration {
+//   display-drun: "Applications:";
+//   display-window: "Windows:";
+//   drun-display-format: "{name}";
+//   font: "JetBrains Mono Nerd Font Medium 15";
+//   show-icons: true;
+//   modi: "window,run,drun,";
+// }
+
+configuration{
+    modi: "run,drun,window";
+    lines: 5;
+    font: "Iosevka Nerd Font 16";
+    show-icons: true;
+    // icon-theme: "Paper Mono";
+    terminal: "kitty";
+    drun-display-format: "{icon} {name}";
+    location: 0;
+    disable-history: false;
+    hide-scrollbar: true;
+    display-drun: "   Apps ";
 }
 
 @theme "~/.cache/wal/colors-rofi-dark.rasi"
