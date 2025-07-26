@@ -26,6 +26,7 @@
     border-color: @background;
     spacing: 2;
 }}
+
 #window {{
     background-color: @background;
     border: 0;

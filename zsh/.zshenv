@@ -12,20 +12,20 @@ export XDG_DATA_HOME=$HOME/.local/share
 export XDG_STATE_HOME="$HOME/.local/state"
 export XDG_SCREENSHOTS_DIR="$HOME/Pictures/screenshots"
 
-# ~/ Clean-up:
+# Clean-up:
 #export XAUTHORITY="$XDG_RUNTIME_DIR/Xauthority" # This line will break some DMs.
 export PASSWORD_STORE_DIR="$XDG_DATA_HOME/password-store"
 export TMUX_TMPDIR="$XDG_RUNTIME_DIR"
 export CARGO_HOME="$XDG_DATA_HOME/cargo"
 export GOPATH="$XDG_DATA_HOME/go"
-export CARGO_HOME="$XDG_DATA_HOME"/cargo
-export RUSTUP_HOME="$XDG_DATA_HOME"/rustup
-export CUDA_CACHE_PATH="$XDG_CACHE_HOME"/nv
-export NPM_CONFIG_USERCONFIG=$XDG_CONFIG_HOME/npm/npmrc
-export _JAVA_OPTIONS=-Djava.util.prefs.userRoot="$XDG_CONFIG_HOME"/java
-export TEXMFVAR=$XDG_CACHE_HOME/texlive/texmf-var 
-export TEXMFCONFIG=$XDG_CONFIG_HOME/texlive/texmf-config
-export WGETRC="$XDG_CONFIG_HOME/wgetrc"
+export CARGO_HOME="$XDG_DATA_HOME/cargo"
+export RUSTUP_HOME="$XDG_DATA_HOME/rustup"
+export CUDA_CACHE_PATH="$XDG_CACHE_HOME/nv"
+export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
+export _JAVA_OPTIONS=-Djava.util.prefs.userRoot="$XDG_CONFIG_HOME/java"
+export TEXMFVAR="$XDG_CACHE_HOME/texlive/texmf-var"
+export TEXMFCONFIG="$XDG_CONFIG_HOME/texlive/texmf-config"
+# export WGETRC="$XDG_CONFIG_HOME/wgetrc"
 
 # Other programs
 export QT_QPA_PLATFORMTHEME="gtk2"        # Have QT use gtk2 theme.

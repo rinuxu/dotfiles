@@ -31,12 +31,12 @@ c.colors.tabs.odd.bg = "#00000000"
 c.colors.tabs.bar.bg = "#00000000"
 # c.colors.tabs.even.bg = xresources["*.background"]
 # c.colors.tabs.odd.bg = xresources["*.background"]
-c.colors.tabs.even.fg = xresources["*.color0"]
-c.colors.tabs.odd.fg = xresources["*.color0"]
-c.colors.tabs.selected.even.bg = xresources["*.foreground"]
-c.colors.tabs.selected.odd.bg = xresources["*.foreground"]
-c.colors.tabs.selected.even.fg = xresources["*.background"]
-c.colors.tabs.selected.odd.fg = xresources["*.background"]
+c.colors.tabs.even.fg = xresources["*.foreground"]
+c.colors.tabs.odd.fg = xresources["*.foreground"]
+c.colors.tabs.selected.even.bg = xresources["*.background"]
+c.colors.tabs.selected.odd.bg = xresources["*.background"]
+c.colors.tabs.selected.even.fg = xresources["*.foreground"]
+c.colors.tabs.selected.odd.fg = xresources["*.foreground"]
 c.colors.hints.bg = xresources["*.background"]
 c.colors.hints.fg = xresources["*.foreground"]
 c.tabs.show = "multiple"
@@ -89,9 +89,17 @@ config.load_autoconfig() # load settings done via the gui
 
 c.auto_save.session = True # save tabs on quit/restart
 
-c.url.start_pages = ["file:///home/rafa/startpage/index.html"]
-c.url.default_page = "file:///home/rafa/startpage/index.html"
+c.url.start_pages = "file:///home/rafa/.config/startpage/index.html"
+c.url.default_page = "file:///home/rafa/.config/startpage/index.html"
 c.zoom.default = '120%'
+
+# Aliases for commands. The keys of the given dictionary are the
+# aliases, while the values are the commands they map to.
+# Type: Dict
+c.aliases = {'q': 'quit', 'w': 'session-save', 'wq': 'quit --save'}
+
+c.downloads.location.directory = '~/Downloads'
+
 
 # keybinding changes
 config.bind('=', 'cmd-set-text -s :open')
@@ -104,7 +112,6 @@ config.bind('pP', 'open -- {primary}')
 config.bind('pp', 'open -- {clipboard}')
 config.bind('pt', 'open -t -- {clipboard}')
 config.bind('qm', 'macro-record')
-config.bind('<ctrl-y>', 'spawn --userscript ytdl.sh')
 config.bind('tT', 'config-cycle tabs.position top left')
 config.bind('gJ', 'tab-move +')
 config.bind('gK', 'tab-move -')
@@ -113,7 +120,7 @@ config.bind('gm', 'tab-move')
 config.bind('M', 'hint links spawn mpv {hint-url}')
 config.bind('P', 'hint links spawn mpv {hint-url} --no-video')
 config.bind('F', 'hint links spawn librewolf {hint-url}')
-config.bind('Z', 'hint links spawn kitty yt-dlp {hint-url} --no-video')
+config.bind('Z', 'hint links spawn kitty yt-dlp {hint-url} --restrict-filenames --audio-format alac')
 
 # dark mode setup
 c.colors.webpage.darkmode.enabled = True
@@ -129,12 +136,12 @@ c.window.transparent = True # apparently not needed
 c.tabs.width = '7%'
 
 # fonts
-c.fonts.default_family = ["Libertinus Sans"]
+c.fonts.default_family = "Libertinus Sans"
 c.fonts.default_size = '13pt'
-c.fonts.web.family.fixed = 'monospace'
-c.fonts.web.family.sans_serif = 'monospace'
-c.fonts.web.family.serif = 'monospace'
-c.fonts.web.family.standard = 'monospace'
+c.fonts.web.family.fixed = "Libertinus Sans"
+c.fonts.web.family.sans_serif = "Libertinus Sans"
+c.fonts.web.family.serif = "Libertinus Sans"
+c.fonts.web.family.standard = "Libertinus Sans"
 
 # privacy - adjust these settings based on your preference
 # config.set("completion.cmd_history_max_items", 0)
