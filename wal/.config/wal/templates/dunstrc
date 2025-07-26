@@ -2,7 +2,7 @@
     monitor = 0
     follow = mouse
 		width = 350
-    origin = top-right
+    origin = bottom-right
     offset = 48x48
 
     progress_bar = true
@@ -16,6 +16,7 @@
     shrink = no
 		separator_height = 2
     separator_color = "#11111b"
+    transparency = 0
     padding = 15
     horizontal_padding = 15
     frame_width = 0
@@ -23,10 +24,10 @@
     sort = yes
     idle_threshold = 120
 
-    font = Hack Nerd Font 10
+    font = JetBrains Mono Nerd Font 14
     line_height = 0
     markup = full
-    format = "<span weight='bold' font='12'>%s</span>\n%b"
+    format = "<span weight='bold' font='15'>%s</span>\n%b"
     alignment = left
     vertical_alignment = center
     show_age_threshold = 60
@@ -39,7 +40,7 @@
     icon_position = left
     min_icon_size = 50
     max_icon_size = 60
-    icon_path = $HOME/.local/share/icons/Flat-Remix-Yellow-Dark/
+    icon_path = $HOME/.local/share/icons/dunst
     sticky_history = yes
     history_length = 20
     always_run_script = true
@@ -56,19 +57,28 @@
     per_monitor_dpi = false
 
 [urgency_low]
-    background = "{color1}"
-    foreground = "{color0}"
-    highlight = "{color1}"
+    # background = "#181825"
+    # foreground = "#CDD6F4"
+    # highlight = "#CDD6F4"
+    background = "{color0}"
+    foreground = "{color1}"
+    frame_color = "#181825"
     timeout = 5
 
 [urgency_normal]
-    background = "{foreground}"
-    foreground = "{background}"
-    highlight = "{background}"
+    # background = "#181825"
+    # foreground = "#CDD6F4"
+    background = "{background}"
+    foreground = "{foreground}"
+    highlight = "#CDD6F4"
+    frame_color = "#181825"
     timeout = 5
+
 [urgency_critical]
+    # background = "#181825"
+    # foreground = "#CDD6F4"
     background = "{color15}"
     foreground = "{color14}"
+    frame_color = "#f38ba8"
     timeout = 1000
-
 # vim: ft=cfg
