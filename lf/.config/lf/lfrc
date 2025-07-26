@@ -4,6 +4,10 @@ set icons true
 set preview true
 set autoquit true
 
+# Sorting
+set sortby time
+set reverse
+
 # Image preview
 set previewer ~/.config/lf/preview
 set cleaner ~/.config/lf/cleaner_kitty
