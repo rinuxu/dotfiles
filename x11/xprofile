@@ -1,0 +1,38 @@
+# So I can use my scripts without specifying the full path
+export PATH=$HOME/.local/bin:$PATH
+
+# So ZSH reads its configurantion from this directory
+export ZDOTDIR=$HOME/.config/zsh
+
+# Network systray icon
+nm-applet &
+
+# Volume icon systray icon
+volumeicon &
+
+# Setting my keyboard layout to spanish
+setxkbmap es
+
+# Composer
+picom -f &
+
+# Automount devices
+udiskie -t &
+
+# Notifications
+dunst &
+
+# Hide cursor when not needed
+# unclutter --timeout 60 &
+
+# More vibrant colors
+nvidia-settings -a DigitalVibrance=700
+
+# Navigating faster with arrow keys
+xset r rate 200 40 &
+
+# Reapply pywal colorscheme
+wal -R -o ~/.local/bin/pywal16 -n
+
+# Wallpaper
+nitrogen --restore &
