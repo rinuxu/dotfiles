@@ -1,7 +1,5 @@
 require "nvchad.mappings"
 
--- add yours here
-
 local map = vim.keymap.set
 local nomap = vim.keymap.del
 local opts = { silent = true }
@@ -13,7 +11,7 @@ map("i", "jk", "<ESC>")
 map("v", "<", "<gv", opts)
 map("v", ">", ">gv", opts)
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
---
+
 -- Move text up and down
 map("v", "<A-j>", ":m .+1<CR>==")
 map("v", "<A-k>", ":m .-2<CR>==")
@@ -24,8 +22,13 @@ map("x", "<A-k>", ":move '<-2<CR>gv-gv")
 map("v", "p", '"_dP')
 
 -- Navigate buffers
-map("n" ,"<S-l>", ":bnext<CR>")
-map("n", "<S-h>", ":bprevious<CR>")
+map("n", "<S-l>", function()
+  require("nvchad.tabufline").next()
+end, { desc = "buffer goto next" })
+
+map("n", "<S-h>", function()
+  require("nvchad.tabufline").prev()
+end, { desc = "buffer goto prev" })
 
 -- Tmux find file
 map("n", "<c-f>", "<cmd>silent !tmux neww tmux-sessionizer<CR>")
@@ -49,10 +52,7 @@ map("n", "<C-u>", "<C-u>zz")
 map("n", "n", "nzz")
 map("n", "N", "Nzz")
 
-map("n", "<leader>e", "<cmd> NvimTreeToggle<CR>", opts)
+-- Open tree with leader+e
 nomap("n", "<C-n>")
 
 map("n", "gl", '<cmd>lua vim.diagnostic.open_float()<CR>', opts)
-
--- Toggle Transparency
-map("n", "<leader>tt", ":lua require('base46').toggle_transparency()<CR>", { noremap = true, silent = true, desc = "Toggle Background Transparency" })

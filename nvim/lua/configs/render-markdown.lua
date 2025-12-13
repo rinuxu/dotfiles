@@ -137,3 +137,5 @@ local options = {
             below = 0,
         },
 }
+
+return options

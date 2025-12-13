@@ -1,19 +1,15 @@
 #!/bin/sh
 
-# File preview handler for lf.
-
 set -C -f
 IFS="$(printf '%b_' '\n')"; IFS="${IFS%_}"
 
 image() {
-  kitten icat --stdin no --transfer-mode memory --place "${w}x${h}@${x}x${y}" "$1" </dev/null >/dev/tty
+	if [ -f "$1" ] && [ -n "$DISPLAY" ] && [ -z "$WAYLAND_DISPLAY" ] && command -V kitten >/dev/null 2>&1; then
+        kitten icat --stdin no --transfer-mode memory --place "${2}x${3}@${4}x${5}" "$1" </dev/null >/dev/tty
+	else
+		mediainfo "$6"
+	fi
 }
-
-
-w="$2"
-h="$3"
-x="$4"
-y="$5"
 
 # Note that the cache file name is a function of file information, meaning if
 # an image appears in multiple places across the machine, it will not have to
@@ -39,6 +35,7 @@ image/svg+xml)
   ;;
 	image/*) image "$1" "$2" "$3" "$4" "$5" "$1" ;;
 	text/html) lynx -width="$4" -display_charset=utf-8 -dump "$1" ;;
+	text/troff) man ./ "$1" | col -b ;;
 	text/* | */xml | application/json | application/x-ndjson) bat -p --theme ansi --terminal-width "$(($4-2))" -f "$1" ;;
 	audio/* | application/octet-stream) mediainfo "$1" || exit 1 ;;
 	video/* )
@@ -57,6 +54,7 @@ image/svg+xml)
 		image "$CACHE.jpg" "$2" "$3" "$4" "$5" "$1"
 		;;
 	application/*zip) atool --list -- "$1" ;;
+	*opendocument*) odt2txt "$1" ;;
 	application/pgp-encrypted) gpg -d -- "$1" ;;
 esac
 exit 1

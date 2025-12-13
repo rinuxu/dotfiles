@@ -4,12 +4,10 @@ local on_attach = require("nvchad.configs.lspconfig").on_attach
 local on_init = require("nvchad.configs.lspconfig").on_init
 local capabilities = require("nvchad.configs.lspconfig").capabilities
 
-local servers = { "html", "cssls", "pylsp", "texlab" }
+local servers = { "html", "cssls", "python-lsp-server", "texlab", "zls", "clangd", "rust-analyzer" }
 vim.lsp.enable(servers)
 
-local lspconfig = require("lspconfig")
-
-lspconfig.clangd.setup({
+vim.lsp.config("clangd", {
     on_attach = function(client, bufnr)
         client.server_capabilities.documentFormattingProvider = false
         client.server_capabilities.documentRangeFormattingProvider = false

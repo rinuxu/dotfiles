@@ -60,16 +60,16 @@
     # background = "#181825"
     # foreground = "#CDD6F4"
     # highlight = "#CDD6F4"
-    background = "{color0}"
-    foreground = "{color1}"
+    background = "{background}"
+    foreground = "{foreground}"
     frame_color = "#181825"
     timeout = 5
 
 [urgency_normal]
     # background = "#181825"
     # foreground = "#CDD6F4"
-    background = "{background}"
-    foreground = "{foreground}"
+    background = "{color0}"
+    foreground = "{color1}"
     highlight = "#CDD6F4"
     frame_color = "#181825"
     timeout = 5
@@ -77,8 +77,8 @@
 [urgency_critical]
     # background = "#181825"
     # foreground = "#CDD6F4"
-    background = "{color15}"
-    foreground = "{color14}"
+    background = "{color2}"
+    foreground = "{background}"
     frame_color = "#f38ba8"
     timeout = 1000
 # vim: ft=cfg

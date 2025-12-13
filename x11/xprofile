@@ -7,9 +7,6 @@ export ZDOTDIR=$HOME/.config/zsh
 # Network systray icon
 nm-applet &
 
-# Volume icon systray icon
-volumeicon &
-
 # Setting my keyboard layout to spanish
 setxkbmap es
 
@@ -30,6 +27,9 @@ nvidia-settings -a DigitalVibrance=700
 
 # Navigating faster with arrow keys
 xset r rate 200 40 &
+
+# Save my eyeballs from blue light
+redshift &
 
 # Reapply pywal colorscheme
 wal -R -o ~/.local/bin/pywal16 -n

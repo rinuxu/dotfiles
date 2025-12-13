@@ -61,6 +61,10 @@ cmd on-select &{{
     lf -remote "send $id set statfmt \"$(eza -ld --color=always "$f" | sed 's/\\/\\\\/g;s/"/\\"/g')\""
 }}
 
+cmd setwall ${{
+    setsid wallpapermenu "$f" &>/dev/null &
+}}
+
 # Bindings
 # Remove some defaults
 map m
@@ -86,6 +90,7 @@ map y copy
 map <enter> open
 map mf mkfile
 map md mkdir
+map sw setwall
 map r rename
 map H top
 map L bottom
