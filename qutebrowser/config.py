@@ -15,61 +15,85 @@ def read_xresources(prefix):
 
 xresources = read_xresources("*")
 
-c.colors.statusbar.normal.bg = "#00000000"
-c.colors.statusbar.command.bg = "#00000000"
-# c.colors.statusbar.normal.bg = xresources["*.background"]
-# c.colors.statusbar.command.bg = xresources["*.background"]
-c.colors.statusbar.command.fg = xresources["*.foreground"]
-c.colors.statusbar.normal.fg = xresources["*color14"]
-c.colors.statusbar.passthrough.fg = xresources["*color14"]
-c.colors.statusbar.url.fg = xresources["*color13"]
-c.colors.statusbar.url.success.https.fg = xresources["*color13"]
-c.colors.statusbar.url.hover.fg = xresources["*color12"]
-# c.statusbar.show = "always"
-c.colors.tabs.even.bg = "#00000000" # transparent tabs!!
-c.colors.tabs.odd.bg = "#00000000"
-c.colors.tabs.bar.bg = "#00000000"
-# c.colors.tabs.even.bg = xresources["*.background"]
-# c.colors.tabs.odd.bg = xresources["*.background"]
-c.colors.tabs.even.fg = xresources["*.foreground"]
-c.colors.tabs.odd.fg = xresources["*.foreground"]
-c.colors.tabs.selected.even.bg = xresources["*.background"]
-c.colors.tabs.selected.odd.bg = xresources["*.background"]
-c.colors.tabs.selected.even.fg = xresources["*.foreground"]
-c.colors.tabs.selected.odd.fg = xresources["*.foreground"]
-c.colors.hints.bg = xresources["*.background"]
-c.colors.hints.fg = xresources["*.foreground"]
-c.tabs.show = "multiple"
+# Helper to safely get colors with a fallback
+def xget(key, fallback='#000000'):
+    return xresources.get(key, fallback)
 
-c.colors.completion.item.selected.match.fg = xresources["*color6"]
-c.colors.completion.match.fg = xresources["*color6"]
+# Define the Palette from Xresources
+# We map typical Xresource keys (*.color0, *.background) to variable names
+colors = {
+    'bg':       xget('*.background', '#282828'),
+    'fg':       xget('*.foreground', '#ebdbb2'),
+    'black':    xget('*.color0',     '#282828'),
+    'red':      xget('*.color1',     '#cc241d'),
+    'green':    xget('*.color2',     '#98971a'),
+    'yellow':   xget('*.color3',     '#d79921'),
+    'blue':     xget('*.color4',     '#458588'),
+    'magenta':  xget('*.color5',     '#b16286'),
+    'cyan':     xget('*.color6',     '#689d6a'),
+    'white':    xget('*.color7',     '#a89984'),
+}
 
-c.colors.tabs.indicator.start = xresources["*color10"]
-c.colors.tabs.indicator.stop = xresources["*color8"]
-c.colors.completion.odd.bg = xresources["*.background"]
-c.colors.completion.even.bg = xresources["*.background"]
-c.colors.completion.fg = xresources["*.foreground"]
-c.colors.completion.category.bg = xresources["*.background"]
-c.colors.completion.category.fg = xresources["*.foreground"]
-c.colors.completion.item.selected.bg = xresources["*.background"]
-c.colors.completion.item.selected.fg = xresources["*.foreground"]
+# Define Transparency
+# Hex alpha values: 00=0%, 80=50%, AA=66%, CC=80%, FF=100%
+alpha_level = "CC" 
+transparent_bg = f"{colors['bg']}{alpha_level}"
 
-c.colors.messages.info.bg = xresources["*.background"]
-c.colors.messages.info.fg = xresources["*.foreground"]
-c.colors.messages.error.bg = xresources["*.background"]
-c.colors.messages.error.fg = xresources["*.foreground"]
-c.colors.downloads.error.bg = xresources["*.background"]
-c.colors.downloads.error.fg = xresources["*.foreground"]
+# Apply Colors to Qutebrowser
 
-c.colors.downloads.bar.bg = xresources["*.background"]
-c.colors.downloads.start.bg = xresources["*.color10"]
-c.colors.downloads.start.fg = xresources["*.foreground"]
-c.colors.downloads.stop.bg = xresources["*.color8"]
-c.colors.downloads.stop.fg = xresources["*.foreground"]
+# --- TABS ---
+# Bar background (make this transparent to see wallpaper behind tabs if compositor allows)
+c.colors.tabs.bar.bg = transparent_bg
 
-c.colors.tooltip.bg = xresources["*.background"]
-c.colors.webpage.bg = xresources["*.background"]
-c.hints.border = xresources["*.foreground"]
+# Inactive Tabs (Even/Odd) - Transparent
+c.colors.tabs.even.bg = transparent_bg
+c.colors.tabs.odd.bg = transparent_bg
+c.colors.tabs.even.fg = colors['fg']
+c.colors.tabs.odd.fg = colors['fg']
+
+# Active Tab - Solid and Distinct (using Blue as accent)
+c.colors.tabs.selected.even.bg = colors['blue']
+c.colors.tabs.selected.odd.bg = colors['blue']
+c.colors.tabs.selected.even.fg = colors['bg']
+c.colors.tabs.selected.odd.fg = colors['bg']
+
+# Tab Indicators (e.g. audio playing)
+c.colors.tabs.indicator.start = colors['blue']
+c.colors.tabs.indicator.stop = colors['green']
+c.colors.tabs.indicator.error = colors['red']
+
+
+# --- STATUS BAR ---
+c.colors.statusbar.normal.bg = colors['bg']
+c.colors.statusbar.normal.fg = colors['fg']
+
+# Insert Mode (Green)
+c.colors.statusbar.insert.bg = colors['green']
+c.colors.statusbar.insert.fg = colors['bg']
+
+# Command Mode (Darker/Solid)
+c.colors.statusbar.command.bg = colors['black']
+c.colors.statusbar.command.fg = colors['white']
+
+# Passthrough Mode (Blue)
+c.colors.statusbar.passthrough.bg = colors['blue']
+c.colors.statusbar.passthrough.fg = colors['bg']
+
+
+# --- HINTS ---
+# The little boxes that appear when you press 'f'
+c.colors.hints.bg = colors['yellow']
+c.colors.hints.fg = colors['black']
+c.colors.hints.match.fg = colors['red'] # The typed character color
+
+
+# --- COMPLETION MENU (e.g. :open) ---
+c.colors.completion.category.bg = colors['bg']
+c.colors.completion.category.fg = colors['blue']
+c.colors.completion.item.selected.bg = colors['blue']
+c.colors.completion.item.selected.fg = colors['bg']
+c.colors.completion.item.selected.border.top = colors['blue']
+c.colors.completion.item.selected.border.bottom = colors['blue']
 
 c.tabs.title.format = "{audio}{current_title}"
 c.fonts.web.size.default = 20
