@@ -80,6 +80,25 @@ return {
 			require("configs.surround")
 		end,
 	},
+    {
+        "andweeb/presence.nvim",
+        lazy = false,
+        config = function ()
+            require("configs.presence")
+        end
+    },
+    {
+      "rmagatti/auto-session",
+      lazy = false,
+
+      ---enables autocomplete for opts
+      ---@module "auto-session"
+      ---@type AutoSession.Config
+      opts = {
+        allowed_dirs = {"~/Documents/projects/chisai-os/"}
+        -- log_level = 'debug',
+      },
+    }
     -- {
     --     "RedsXDD/neopywal.nvim",
     --     name = "neopywal",
