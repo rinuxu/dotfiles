@@ -1,88 +1,103 @@
-# Antonio Sarosi
-# https://youtube.com/c/antoniosarosi
-# https://github.com/antoniosarosi/dotfiles
-
-# Qtile keybindings
+import os
 
 from libqtile.config import Key
-from libqtile.command import lazy
+from libqtile.lazy import lazy
 
 mod = "mod4"
-terminal = "alacritty"
+terminal = "kitty"
 browser = "librewolf"
-file_manager = "pcmanfm"
+file_manager = "thunar"
 
-keys = [Key(key[0], key[1], *key[2:]) for key in [
-    # ------------ Window Configs ------------
+home = os.path.expanduser("~")
+script_dir = os.path.join(home, ".local/bin")
 
-    # Switch between windows in current stack pane
-    ([mod], "j", lazy.layout.down()),
-    ([mod], "k", lazy.layout.up()),
-    ([mod], "h", lazy.layout.left()),
-    ([mod], "l", lazy.layout.right()),
+# Define the specific scripts
+vol_script = os.path.join(script_dir, "changevolume.sh")
+backlight_script = os.path.join(script_dir, "backlight.sh")
 
-    # Change window sizes (MonadTall)
-    ([mod, "shift"], "l", lazy.layout.grow()),
-    ([mod, "shift"], "h", lazy.layout.shrink()),
+keys = [
+    Key(key[0], key[1], *key[2:])
+    for key in [
+        # ------------ Brightness and Audio ------------
+        ([], "XF86AudioLowerVolume", lazy.spawn(f"{vol_script} down")),
+        ([], "XF86AudioMute", lazy.spawn(f"{vol_script} mute")),
+        ([], "XF86AudioRaiseVolume", lazy.spawn(f"{vol_script} up")),
+        ([], "XF86MonBrightnessUp", lazy.spawn(f"{backlight_script} up")),
+        ([], "XF86MonBrightnessDown", lazy.spawn(f"{backlight_script} down")),
 
-    # Toogle full screen 
-    ([mod], "f", lazy.window.toggle_fullscreen()),
+        # ------------ Window Configs ------------
+        # Toggle the bar
+        ([mod, "shift"], "b", lazy.hide_show_bar()),
 
-    # Toggle floating
-    ([mod, "shift"], "f", lazy.window.toggle_floating()),
+        # Switch between windows (focusstack)
+        ([mod], "j", lazy.layout.down()),
+        ([mod], "k", lazy.layout.up()),
 
-    # Move windows up or down in current stack
-    ([mod, "shift"], "j", lazy.layout.shuffle_down()),
-    ([mod, "shift"], "k", lazy.layout.shuffle_up()),
+        # Rotate windows (rotatestack)
+        ([mod, "shift"], "j", lazy.layout.shuffle_down()),
+        ([mod, "shift"], "k", lazy.layout.shuffle_up()),
 
-    # Toggle between different layouts 
-    ([mod], "Tab", lazy.next_layout()),
-    ([mod, "shift"], "Tab", lazy.prev_layout()),
+        # Master management (incnmaster)
+        ([mod], "i", lazy.layout.increase_nmaster()),
+        ([mod, "shift"], "i", lazy.layout.decrease_nmaster()),
 
-    # Kill window
-    ([mod], "w", lazy.window.kill()),
+        # Change window sizes (setmfact)
+        ([mod, "shift"], "h", lazy.layout.shrink_main()),
+        ([mod, "shift"], "l", lazy.layout.grow_main()),
 
-    # Switch focus of monitors
-    ([mod], "period", lazy.next_screen()),
-    ([mod], "comma", lazy.prev_screen()),
+        # Kill window
+        ([mod], "w", lazy.window.kill()),
 
-    # Restart Qtile
-    ([mod, "control"], "r", lazy.restart()),
+        # Layouts (Simulating dwm setlayout)
+        (
+            [mod],
+            "t",
+            lazy.group.setlayout("monadtall"),
+        ),  # Assuming 'tile' is in your layouts
+        ([mod], "f", lazy.window.toggle_fullscreen()),
+        ([mod], "m", lazy.group.setlayout("max")),
+        ([mod], "space", lazy.next_layout()),
 
-    ([mod, "control"], "q", lazy.shutdown()),
-    # ([mod], "r", lazy.spawncmd()),
+        # Toggle floating
+        ([mod, "shift"], "f", lazy.window.toggle_floating()),
 
-    # ------------ App Configs ------------
- 
-    # Menu
-    ([mod], "m", lazy.spawn("rofi -show drun")),
+        # Switch focus of monitors
+        ([mod], "comma", lazy.prev_screen()),
+        ([mod], "period", lazy.next_screen()),
 
-    # Path menu
-    ([mod, "shift"], "m", lazy.spawn("rofi -show run")),
+        # Send window to other monitor (tagmon)
+        ([mod, "shift"], "comma", lazy.window.toscreen(0)),
+        ([mod, "shift"], "period", lazy.window.toscreen(1)),
 
-    # Browser
-    ([mod], "b", lazy.spawn(browser)),
+        # Gaps (Simulating setgaps)
+        ([mod], "u", lazy.layout.grow_margin(5)),
+        ([mod, "shift"], "u", lazy.layout.shrink_margin(5)),
 
-    # File Explorer
-    ([mod], "e", lazy.spawn(file_manager)),
+        # ------------ App Configs ------------
+        # Visual Toggles (via scripts)
+        ([mod, "shift"], "u", lazy.spawn("toggle_blur")),
+        ([mod], "l", lazy.spawn("light_mode.sh")),
 
-    # Terminal
-    ([mod], "Return", lazy.spawn(terminal)),
+        # Menus
+        ([mod, "shift"], "w", lazy.spawn("wallpapermenu")),
+        ([mod, "shift"], "m", lazy.spawn("rofi -show drun")),
+        ([mod], "p", lazy.spawn("powermenu")),
+        ([mod, "shift"], "p", lazy.spawn("rofi-projects.sh")),
 
-    # Calculator
-    ([mod], "c", lazy.spawn("qalculate-gtk")),
+        # Core Apps
+        ([mod], "Return", lazy.spawn(terminal)),
+        ([mod], "b", lazy.spawn(browser)),
+        ([mod], "e", lazy.spawn(f"{terminal} -e lf")),
+        ([mod, "shift"], "e", lazy.spawn(file_manager)),
+        ([mod], "c", lazy.spawn("qalculate-gtk")),
 
-    # Rofi calculator
-    ([mod, "shift"], "c", lazy.spawn("rofi -show calc -modi calc -no-show-match -no-sort")),
+        # Screenshots
+        ([mod], "s", lazy.spawn("screenshot.sh")),
+        ([mod, "shift"], "s", lazy.spawn("screenshot.sh select")),
+        ([mod, "control"], "s", lazy.spawn("screenshot.sh clip")),
 
-    # Useful commands 
-    ([mod, "control"], "u", lazy.spawn("alacritty -e nvim Documents/useful-commands.md")),
-
-    # Screenshot
-    ([mod], "s", lazy.spawn("scrot")),
-    ([mod, "shift"], "s", lazy.spawn("scrot -s")),
-
-    # Powermenu
-    ([mod], "p", lazy.spawn("powermenu")),
-
-]]
+        # System
+        ([mod, "control"], "r", lazy.restart()),
+        ([mod, "control"], "q", lazy.shutdown()),
+    ]
+]
