@@ -23,10 +23,12 @@ export RUSTUP_HOME="$XDG_DATA_HOME/rustup"
 export CUDA_CACHE_PATH="$XDG_CACHE_HOME/nv"
 export NPM_CONFIG_USERCONFIG="$XDG_CONFIG_HOME/npm/npmrc"
 export _JAVA_OPTIONS=-Djava.util.prefs.userRoot="$XDG_CONFIG_HOME/java"
+export OLLAMA_MODELS=$XDG_DATA_HOME/ollama/models
 export TEXMFVAR="$XDG_CACHE_HOME/texlive/texmf-var"
 export TEXMFCONFIG="$XDG_CONFIG_HOME/texlive/texmf-config"
 export HISTFILE="$XDG_STATE_HOME"/bash/history
-# export WGETRC="$XDG_CONFIG_HOME/wgetrc"
+export WGETRC="$XDG_CONFIG_HOME/wgetrc"
+export PYTHON_HISTORY=$XDG_STATE_HOME/python_history
 
 # Other programs
 export QT_QPA_PLATFORMTHEME="gtk2"        # Have QT use gtk2 theme.
