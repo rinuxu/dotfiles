@@ -4,7 +4,7 @@ local on_attach = require("nvchad.configs.lspconfig").on_attach
 local on_init = require("nvchad.configs.lspconfig").on_init
 local capabilities = require("nvchad.configs.lspconfig").capabilities
 
-local servers = { "html", "cssls", "python-lsp-server", "texlab", "zls", "clangd", "rust-analyzer" }
+local servers = { "html", "cssls", "pylsp", "texlab", "zls", "clangd", "rust-analyzer" }
 vim.lsp.enable(servers)
 
 vim.lsp.config("clangd", {

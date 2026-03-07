@@ -2,8 +2,9 @@ local options = {
   formatters_by_ft = {
     lua = { "stylua" },
     rust = {"rustfmt"},
-    python = {"ruff"},
+    python = {"ruff_format", "ruff_fix", "ruff_organize_imports"},
     c = { "clang-format" },
+    sh = { "shfmt" },
 
     -- css = { "prettier" },
     -- html = { "prettier" },
