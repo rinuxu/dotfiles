@@ -247,5 +247,6 @@ autocmd("FileType", {
 
 wk.add {
   { "<leader>cc", "1z=", desc = "Correct spelling", icon = "󰓆 " },
+  { "<leader>q", ":qa<CR>", desc = "Quit all windows", icon = " " },
   { "<leader>tt", ":lua require('base46').toggle_transparency()<CR>", desc = "Toggle transparency"},
 }
