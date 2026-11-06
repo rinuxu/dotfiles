@@ -6,8 +6,8 @@
 local M = {}
 
 M.base46 = {
-	theme = "gruvbox",
-    transparency = true,
+	theme = "catppuccin",
+    transparency = false,
 	-- hl_override = {
 	-- 	Comment = { italic = true },
 	-- 	["@comment"] = { italic = true },

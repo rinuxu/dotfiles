@@ -95,10 +95,10 @@ return {
       ---@module "auto-session"
       ---@type AutoSession.Config
       opts = {
-        allowed_dirs = {"~/Documents/projects/chisai-os/"}
+        allowed_dirs = {"~/Documents/projects/chisai-os/chisaios-kernel/"}
         -- log_level = 'debug',
       },
-    }
+    },
     -- {
     --     "RedsXDD/neopywal.nvim",
     --     name = "neopywal",
@@ -108,6 +108,14 @@ return {
     -- }
 	-- test new blink
 	-- { import = "nvchad.blink.lazyspec" },
+
+	{
+		"nvim-treesitter/nvim-treesitter",
+		-- runs at startup, before the plugin registers its query directives
+		init = function()
+			require("configs.ts-compat")
+		end,
+	},
 
 	-- {
 	-- 	"nvim-treesitter/nvim-treesitter",
