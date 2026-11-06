@@ -1,3 +1,6 @@
+# So I can use my scripts without specifying the full path
+export PATH=$HOME/.local/bin:$PATH
+
 # Default programs
 export EDITOR="nvim"
 export TERMINAL="kitty"
@@ -36,4 +39,7 @@ export _JAVA_AWT_WM_NONREPARENTING=1      # Fix for Java applications in dwm
 export SUDO_ASKPASS="$HOME/.local/bin/rofipass"
 . "/home/rafa/.local/share/cargo/env"
 
-export PATH=$HOME/Documents/chisai-os_toolchain/toolchain/x86_64-elf/bin:$PATH
+export DOTFILES_ENV_LOADED=1
+
+export PATH=$HOME/Documents/projects/chisai-os/chisaios-toolchain/opt/cross/x86_64-elf/bin:$PATH
+export PATH=$HOME/Documents/projects/chisai-os/chisaios-toolchain/opt/cross/x86_64-chisaios/bin:$PATH

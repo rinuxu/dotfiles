@@ -50,3 +50,7 @@ alias pyenv='python3 -m venv venv && source venv/bin/activate'
 alias copy='xclip -selection clipboard'
 alias mount-thinkpad='sudo sshfs -o allow_other,default_permissions rafa@192.168.1.23:/home/rafa /mnt/'
 alias wget='wget --hsts-file="$XDG_CACHE_HOME/wget-hsts"'
+
+alias print-path='echo $PATH | tr ":" "\n"'
+
+alias unfuck-bluetooth='sudo systemctl restart bluetooth.service'
