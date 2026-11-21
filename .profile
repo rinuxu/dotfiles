@@ -37,7 +37,9 @@ export PYTHON_HISTORY=$XDG_STATE_HOME/python_history
 export QT_QPA_PLATFORMTHEME="gtk2"        # Have QT use gtk2 theme.
 export _JAVA_AWT_WM_NONREPARENTING=1      # Fix for Java applications in dwm
 export SUDO_ASKPASS="$HOME/.local/bin/rofipass"
-. "/home/rafa/.local/share/cargo/env"
+if [ -r "$HOME/.local/share/cargo/env" ]; then
+    . "$HOME/.local/share/cargo/env"
+fi
 
 export DOTFILES_ENV_LOADED=1
 
