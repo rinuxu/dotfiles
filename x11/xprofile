@@ -6,7 +6,7 @@ nm-applet &
 # Setting my keyboard layout to spanish
 setxkbmap es
 
-# Composer
+# Compositor (remove -f if you don't want window fade animations)
 picom -f &
 
 # Automount devices
@@ -22,15 +22,15 @@ volumeicon &
 # unclutter --timeout 60 &
 
 # More vibrant colors
-nvidia-settings -a DigitalVibrance=700
+command -v nvidia-settings >/dev/null 2>&1 && nvidia-settings -a DigitalVibrance=700
 
 # Navigating faster with arrow keys
-xset r rate 200 40 &
+xset r rate 200 40
 
 # Reapply pywal colorscheme
 wal -R -o ~/.local/bin/pywal16 -n
 
 # Wallpaper
-nitrogen --restore &
+[ -f ~/.fehbg ] && ~/.fehbg
 
-thatpet run >/dev/null 2>&1 &
+command -v thatpet >/dev/null 2>&1 && thatpet run >/dev/null 2>&1 &
